@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploring Actor Collaboration Networks</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f7f9fc;
+      color:#2d3748;
+      line-height:1.7;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #e2e8f0;
+      padding:18px 8%;
+      display:flex;
+      justify-content:center;
+      gap:28px;
+      z-index:1000;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#1a365d;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#3182ce;
+    }
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:80px 10%;
+      background:
+      linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.95)),
+      url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      color:#1a365d;
+      margin-bottom:20px;
+      max-width:900px;
+    }
+
+    .hero p{
+      max-width:850px;
+      font-size:1.2rem;
+      color:#4a5568;
+    }
+
+    .hero-box{
+      margin-top:40px;
+      background:white;
+      padding:25px 35px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    section{
+      padding:90px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:45px;
+      color:#1a365d;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:22px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.06);
+      margin-bottom:30px;
+    }
+
+    .card h3{
+      color:#2b6cb0;
+      margin-bottom:15px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    pre{
+      background:#1e293b;
+      color:#d1fae5;
+      padding:20px;
+      border-radius:15px;
+      overflow-x:auto;
+      margin-top:15px;
+      font-size:0.95rem;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    th{
+      background:#ebf4ff;
+      color:#1a365d;
+    }
+
+    th,td{
+      border:1px solid #e2e8f0;
+      padding:15px;
+      text-align:left;
+    }
+
+    .pipeline{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:25px;
+    }
+
+    .step{
+      background:#ebf4ff;
+      padding:20px;
+      border-radius:15px;
+      min-width:180px;
+      text-align:center;
+      font-weight:600;
+      color:#1a365d;
+    }
+
+    .arrow{
+      font-size:2rem;
+      color:#2b6cb0;
+    }
+
+    .network{
+      display:flex;
+      justify-content:center;
+      margin-top:30px;
+    }
+
+    .footer{
+      background:#1a365d;
+      color:white;
+      text-align:center;
+      padding:40px;
+      margin-top:60px;
+    }
+
+    a{
+      color:#2b6cb0;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        gap:15px;
+      }
+
+      section{
+        padding:70px 7%;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#gap">Gap</a>
+  <a href="#pipeline">Pipeline</a>
+  <a href="#sparql">SPARQL</a>
+  <a href="#network">Network</a>
+  <a href="#prompting">Prompting</a>
+  <a href="#comparison">Models</a>
+  <a href="#prompts">Outputs</a>
+  <a href="#challenges">Challenges</a>
+  <a href="#enrichment">Enrichment</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <h1>Exploring Actor Collaboration Networks</h1>
+
+  <p>
+    This project combines
+    <a href="https://www.wikidata.org/" target="_blank">Wikidata</a>,
+    SPARQL queries,
+    <a href="https://chat.openai.com/" target="_blank">ChatGPT</a>,
+    and
+    <a href="https://deepmind.google/technologies/gemini/" target="_blank">Google Gemini</a>
+    to analyze actor collaboration patterns and enrich knowledge graphs through RDF triples.
+  </p>
+
+  <div class="hero-box">
+    <h3>Giulia Niccolai</h3>
+    <p>Knowledge Engineering and Computation for the Humanities</p>
+  </div>
+
+</section>
+
+<!-- GAP -->
+
+<section id="gap">
+
+  <h2 class="section-title">Research Gap</h2>
+
+  <div class="card">
+
+    <p>
+      While
+      <a href="https://www.wikidata.org/" target="_blank">Wikidata</a>
+      provides structured information about actors and films,
+      collaboration relationships between actors are not explicitly represented.
+    </p>
+
+    <br>
+
+    <p>
+      SPARQL queries retrieve structured data efficiently, but they do not provide semantic interpretation.
+      This project bridges the gap between structured data and meaningful insights using Large Language Models.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PIPELINE -->
+
+<section id="pipeline">
+
+  <h2 class="section-title">Methodology Pipeline</h2>
+
+  <div class="card">
+
+    <div class="pipeline">
+
+      <div class="step">SPARQL Queries</div>
+
+      <div class="arrow">→</div>
+
+      <div class="step">Structured Data</div>
+
+      <div class="arrow">→</div>
+
+      <div class="step">LLM Analysis</div>
+
+      <div class="arrow">→</div>
+
+      <div class="step">Knowledge Enrichment</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SPARQL -->
+
+<section id="sparql">
+
+  <h2 class="section-title">SPARQL Queries</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>DISTINCT · ORDER BY · LIMIT</h3>
+
+<pre>
+SELECT DISTINCT ?actorLabel ?movieLabel
+WHERE {
+  ?movie wdt:P161 ?actor.
+}
+ORDER BY ?actorLabel
+LIMIT 20
+</pre>
+
+    </div>
+
+    <div class="card">
+
+      <h3>OPTIONAL</h3>
+
+<pre>
+SELECT ?actorLabel ?birthDate
+WHERE {
+  ?actor wdt:P31 wd:Q5.
+  OPTIONAL { ?actor wdt:P569 ?birthDate }
+}
+LIMIT 20
+</pre>
+
+    </div>
+
+    <div class="card">
+
+      <h3>FILTER + REGEX</h3>
+
+<pre>
+SELECT ?actorLabel
+WHERE {
+  ?actor wdt:P31 wd:Q5.
+  FILTER(REGEX(?actorLabel, "Tom", "i"))
+}
+LIMIT 20
+</pre>
+
+    </div>
+
+    <div class="card">
+
+      <h3>UNION</h3>
+
+<pre>
+SELECT ?personLabel
+WHERE {
+  { ?person wdt:P106 wd:Q33999. }
+  UNION
+  { ?person wdt:P106 wd:Q2526255. }
+}
+LIMIT 20
+</pre>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NETWORK -->
+
+<section id="network">
+
+  <h2 class="section-title">Actor Collaboration Network</h2>
+
+  <div class="card">
+
+    <p>
+      The graph visualizes inferred collaborations between actors based on shared movie appearances.
+    </p>
+
+    <div class="network">
+
+      <svg width="650" height="350">
+
+        <line x1="200" y1="170" x2="400" y2="170" stroke="#94a3b8" stroke-width="3"/>
+
+        <circle cx="200" cy="170" r="66" fill="#3182ce"/>
+        <text x="200" y="176" text-anchor="middle" fill="white">Brad Pitt</text>
+
+        <circle cx="400" cy="170" r="66" fill="#2b6cb0"/>
+        <text x="400" y="176" text-anchor="middle" fill="white">Morgan Freeman</text>
+
+        <circle cx="300" cy="70" r="66" fill="#63b3ed"/>
+        <text x="300" y="76" text-anchor="middle" fill="white">Tom Hanks</text>
+
+      </svg>
+
+    </div>
+
+    <br>
+
+    <p>
+      The connection between Brad Pitt and Morgan Freeman represents their collaboration in the movie <i>Se7en</i>.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROMPTING -->
+
+<section id="prompting">
+
+  <h2 class="section-title">Prompting Techniques</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>Zero-shot Prompting</h3>
+
+<pre>
+"Analyze collaboration patterns
+between these actors."
+</pre>
+
+      <p>
+        Produces direct observations without examples.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Few-shot Prompting</h3>
+
+<pre>
+Example:
+Tom Hanks → frequent actor
+
+Now analyze:
+Brad Pitt – Se7en
+Morgan Freeman – Se7en
+</pre>
+
+      <p>
+        Improves consistency and output structure.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Chain-of-Thought Prompting</h3>
+
+<pre>
+"Step-by-step, identify
+actor collaborations
+and explain why."
+</pre>
+
+      <p>
+        Encourages deeper reasoning but may increase hallucinations.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MODEL COMPARISON -->
+
+<section id="comparison">
+
+  <h2 class="section-title">LLM Comparison</h2>
+
+  <div class="card">
+
+    <table>
+
+      <tr>
+        <th>Criteria</th>
+        <th>ChatGPT</th>
+        <th>Gemini</th>
+      </tr>
+
+      <tr>
+        <td>Accuracy</td>
+        <td>High</td>
+        <td>Medium</td>
+      </tr>
+
+      <tr>
+        <td>Interpretation Detail</td>
+        <td>Moderate</td>
+        <td>High</td>
+      </tr>
+
+      <tr>
+        <td>Hallucination Risk</td>
+        <td>Low</td>
+        <td>Higher</td>
+      </tr>
+
+    </table>
+
+    <br>
+
+    <p>
+      ChatGPT generally produces more data-grounded interpretations,
+      while Gemini generates richer but sometimes speculative outputs.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROMPTS -->
+
+<section id="prompts">
+
+  <h2 class="section-title">Prompt Examples and Outputs</h2>
+
+  <div class="card">
+
+    <p>
+      The following examples show how Large Language Models interpret structured collaboration data.
+    </p>
+
+    <br>
+
+    <h3>Prompt</h3>
+
+<pre>
+Analyze the collaboration patterns
+between these actors:
+
+Brad Pitt – Se7en
+Morgan Freeman – Se7en
+</pre>
+
+    <h3>ChatGPT Output</h3>
+
+<pre>
+Brad Pitt and Morgan Freeman collaborated
+through their shared appearance in Se7en.
+The relationship is directly supported
+by the dataset.
+</pre>
+
+    <h3>Gemini Output</h3>
+
+<pre>
+The dataset suggests a strong collaboration
+dynamic between the actors in thriller cinema,
+highlighting thematic associations.
+</pre>
+
+  </div>
+
+</section>
+
+<!-- CHALLENGES -->
+
+<section id="challenges">
+
+  <h2 class="section-title">Challenges and Solutions</h2>
+
+  <div class="card">
+
+    <h3>Hallucinations</h3>
+
+    <p>
+      Gemini occasionally generated speculative interpretations not directly supported by Wikidata.
+      To address this issue, outputs were manually verified against SPARQL query results.
+    </p>
+
+    <br>
+
+    <h3>Incomplete Knowledge Graph Data</h3>
+
+    <p>
+      Wikidata does not explicitly encode collaboration relationships between actors.
+      Collaborations were inferred through shared movie appearances.
+    </p>
+
+<pre>
+:Brad_Pitt :collaboratedWith :Morgan_Freeman
+</pre>
+
+    <br>
+
+    <h3>Prompt Consistency</h3>
+
+    <p>
+      Zero-shot prompting produced inconsistent responses across models.
+      Few-shot prompting improved reliability and structure.
+    </p>
+
+    <br>
+
+    <h3>Interpretability</h3>
+
+    <p>
+      Raw SPARQL outputs are difficult for non-technical users to interpret.
+      Network visualizations and LLM explanations improved readability.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ENRICHMENT -->
+
+<section id="enrichment">
+
+  <h2 class="section-title">Knowledge Graph Enrichment</h2>
+
+  <div class="card">
+
+    <p>
+      New RDF triples were proposed to enrich the knowledge graph with explicit collaboration relationships.
+    </p>
+
+<pre>
+@prefix ex: <http://example.org/> .
+
+ex:Brad_Pitt ex:collaboratedWith ex:Morgan_Freeman .
+ex:Morgan_Freeman ex:collaboratedWith ex:Brad_Pitt .
+ex:Tom_Hanks ex:appearedInMultipleFilms "true" .
+</pre>
+
+    <p>
+      These triples transform implicit relationships into explicit semantic knowledge.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+  <p>
+    Giulia Niccolai · Knowledge Engineering and Computation for the Humanities
+  </p>
+
+</div>
+
+</body>
+</html>
